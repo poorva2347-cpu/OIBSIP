@@ -1,0 +1,347 @@
+/* ==========================================================================
+   Calculator styles
+   1. Design tokens   2. Base   3. Page layout   4. Display
+   5. Keypad          6. Utilities   7. Responsive rules
+   ========================================================================== */
+
+/* 1. Design tokens ------------------------------------------------------- */
+:root {
+  --color-page: #e9eef6;
+  --color-panel: #ffffff;
+  --color-panel-edge: #dbe2ee;
+  --color-screen: #f3f6fb;
+  --color-key: #f2f5fa;
+  --color-key-hover: #e5ebf5;
+  --color-key-edge: #dde4ef;
+  --color-key-utility: #e3e9f3;
+  --color-key-utility-hover: #d6deeb;
+  --color-key-operator: #fff1d4;
+  --color-key-operator-hover: #ffe6b5;
+  --color-key-operator-edge: #f6dca8;
+  --color-text: #172136;
+  --color-text-muted: #505d75;
+  --color-accent: #f7b538;
+  --color-accent-hover: #ffc452;
+  --color-accent-text: #854d00;
+  --color-on-accent: #2a1b00;
+  --color-error: #b3261e;
+
+  --radius-panel: 24px;
+  --radius-inner: 14px;
+  --gap: 10px;
+  --panel-padding: 18px;
+  --key-height: 60px;
+  --speed: 140ms;
+
+  --font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system,
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* 2. Base ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+p {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: var(--color-page);
+  color: var(--color-text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 3. Page layout --------------------------------------------------------- */
+.app {
+  width: 100%;
+  max-width: 372px;
+}
+
+.app__header {
+  margin-bottom: 20px;
+  padding-inline: 4px;
+}
+
+.app__title {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.app__description {
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.calculator {
+  display: grid;
+  /* minmax(0, 1fr) stops long numbers from stretching the panel. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--panel-padding);
+  padding: var(--panel-padding);
+  background: var(--color-panel);
+  border: 1px solid var(--color-panel-edge);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 1px 2px rgba(23, 33, 54, 0.05),
+    0 24px 48px -12px rgba(42, 62, 104, 0.2);
+}
+
+/* 4. Display ------------------------------------------------------------- */
+.display {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  padding: 16px 16px 10px;
+  background: var(--color-screen);
+  border: 1px solid var(--color-panel-edge);
+  border-radius: var(--radius-inner);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.display__expression {
+  min-height: 1.5em;
+  overflow-x: auto;
+  color: var(--color-text-muted);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.display__expression::-webkit-scrollbar {
+  display: none;
+}
+
+/* script.js lowers the font size when a number is too wide for one line. */
+.display__value {
+  height: 60px;
+  overflow: hidden;
+  font-size: 2.875rem;
+  font-weight: 500;
+  line-height: 60px;
+  white-space: nowrap;
+}
+
+.display__hint {
+  min-height: 1.5em;
+  color: var(--color-accent-text);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.display.has-error .display__value {
+  color: var(--color-error);
+}
+
+/* 5. Keypad -------------------------------------------------------------- */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: var(--key-height);
+  gap: var(--gap);
+}
+
+.key {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: var(--color-key);
+  box-shadow: inset 0 0 0 1px var(--color-key-edge);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--speed) ease, box-shadow var(--speed) ease,
+    transform var(--speed) ease;
+}
+
+.key--wide {
+  grid-column: span 2;
+}
+
+.key--utility {
+  background: var(--color-key-utility);
+  box-shadow: none;
+  color: var(--color-text-muted);
+}
+
+.key--operator {
+  background: var(--color-key-operator);
+  box-shadow: inset 0 0 0 1px var(--color-key-operator-edge);
+  color: var(--color-accent-text);
+  font-size: 1.625rem;
+}
+
+.key--equals {
+  background: var(--color-accent);
+  box-shadow: 0 6px 14px -4px rgba(190, 124, 10, 0.45);
+  color: var(--color-on-accent);
+  font-size: 1.625rem;
+}
+
+.key__icon {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hover only where a real pointer exists, so it never sticks on touch. */
+@media (hover: hover) {
+  .key:hover {
+    background: var(--color-key-hover);
+  }
+
+  .key--utility:hover {
+    background: var(--color-key-utility-hover);
+  }
+
+  .key--operator:hover {
+    background: var(--color-key-operator-hover);
+  }
+
+  .key--equals:hover {
+    background: var(--color-accent-hover);
+  }
+}
+
+/* The operator waiting for its second number. */
+.key--operator.is-active {
+  box-shadow: inset 0 0 0 2px var(--color-accent-text);
+}
+
+/* .is-pressed mirrors :active when the physical keyboard is used. */
+.key:active,
+.key.is-pressed {
+  transform: scale(0.95);
+}
+
+.key:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* 6. Utilities ----------------------------------------------------------- */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* 7. Responsive rules ---------------------------------------------------- */
+
+/* Tablets and larger */
+@media (min-width: 700px) and (min-height: 760px) {
+  .app {
+    max-width: 400px;
+  }
+
+  :root {
+    --key-height: 66px;
+    --gap: 12px;
+    --panel-padding: 20px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 359px) {
+  body {
+    padding: 16px 10px;
+  }
+
+  :root {
+    --panel-padding: 12px;
+    --gap: 8px;
+    --key-height: 54px;
+  }
+}
+
+/* Short portrait screens */
+@media (max-height: 640px) {
+  :root {
+    --key-height: 50px;
+  }
+
+  .app__header {
+    margin-bottom: 12px;
+  }
+}
+
+/* Phones in landscape: display beside the keypad */
+@media (orientation: landscape) and (max-height: 540px) {
+  :root {
+    --key-height: 48px;
+    --gap: 8px;
+    --panel-padding: 12px;
+  }
+
+  body {
+    padding: 12px 16px;
+  }
+
+  .app {
+    max-width: 720px;
+  }
+
+  .app__header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .app__title {
+    font-size: 1.125rem;
+  }
+
+  .app__description {
+    margin-top: 0;
+    font-size: 0.875rem;
+  }
+
+  .calculator {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .key {
+    transition: none;
+  }
+
+  .key:active,
+  .key.is-pressed {
+    transform: none;
+  }
+}

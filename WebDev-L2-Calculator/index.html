@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A responsive calculator with operator precedence and keyboard support, built with HTML, CSS and vanilla JavaScript.">
+  <meta name="theme-color" content="#e9eef6">
+  <title>Calculator</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <h1 class="app__title">Calculator</h1>
+      <p class="app__description">Everyday arithmetic, in the right order.</p>
+    </header>
+
+    <section class="calculator" aria-label="Calculator">
+      <div class="display" id="display" role="group" aria-label="Display">
+        <p class="display__expression" id="expression"></p>
+        <p class="display__value" id="value">0</p>
+        <p class="display__hint" id="hint" role="status"></p>
+      </div>
+
+      <div class="keypad" id="keypad" role="group" aria-label="Keypad">
+        <button type="button" class="key key--utility key--wide" data-action="clear" aria-label="Clear">C</button>
+        <button type="button" class="key key--utility" data-action="backspace" aria-label="Backspace">
+          <svg class="key__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7z"/>
+            <path d="m12 9.5 5 5m0-5-5 5"/>
+          </svg>
+        </button>
+        <button type="button" class="key key--operator" data-action="operator" data-value="/" aria-label="Divide">÷</button>
+
+        <button type="button" class="key" data-action="digit" data-value="7">7</button>
+        <button type="button" class="key" data-action="digit" data-value="8">8</button>
+        <button type="button" class="key" data-action="digit" data-value="9">9</button>
+        <button type="button" class="key key--operator" data-action="operator" data-value="*" aria-label="Multiply">×</button>
+
+        <button type="button" class="key" data-action="digit" data-value="4">4</button>
+        <button type="button" class="key" data-action="digit" data-value="5">5</button>
+        <button type="button" class="key" data-action="digit" data-value="6">6</button>
+        <button type="button" class="key key--operator" data-action="operator" data-value="-" aria-label="Subtract">−</button>
+
+        <button type="button" class="key" data-action="digit" data-value="1">1</button>
+        <button type="button" class="key" data-action="digit" data-value="2">2</button>
+        <button type="button" class="key" data-action="digit" data-value="3">3</button>
+        <button type="button" class="key key--operator" data-action="operator" data-value="+" aria-label="Add">+</button>
+
+        <button type="button" class="key key--wide" data-action="digit" data-value="0">0</button>
+        <button type="button" class="key" data-action="decimal" aria-label="Decimal point">.</button>
+        <button type="button" class="key key--equals" data-action="equals" aria-label="Equals">=</button>
+      </div>
+    </section>
+
+    <!-- Announces results and errors to screen readers. -->
+    <p class="visually-hidden" id="announcer" role="status"></p>
+  </main>
+</body>
+</html>
