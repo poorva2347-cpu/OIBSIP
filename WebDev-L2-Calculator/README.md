@@ -113,7 +113,7 @@ Typed numbers are limited to 15 digits, the range JavaScript numbers can represe
 
 ## Author
 
-**[Your Name]**
+**[Poorva Gurjar]**
 Web Development & Designing Intern, Oasis Infobyte
 
 ## Acknowledgement
