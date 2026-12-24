@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TaskFlow is a simple to-do web app for adding, organising and completing daily tasks.">
+  <meta name="theme-color" content="#F7F8FC">
+  <title>TaskFlow | To-Do Web App</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <img class="brand__logo" src="assets/favicon.svg" alt="" width="40" height="40">
+      <div>
+        <p class="brand__name">TASKFLOW</p>
+        <p class="brand__subtitle">Make today count.</p>
+      </div>
+    </div>
+    <div class="header__today">
+      <p class="header__greeting" id="greeting">Hello</p>
+      <p class="header__date"><time id="current-date"></time></p>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Welcome and progress -->
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div>
+        <h1 class="welcome__title" id="welcome-title">Your day, organised.</h1>
+        <p class="welcome__text">A little progress every day adds up.</p>
+      </div>
+      <div class="progress">
+        <div class="progress__labels">
+          <span id="progress-text">No tasks yet</span>
+          <strong id="progress-percent">0%</strong>
+        </div>
+        <div class="progress__track" id="progress-track" role="progressbar" aria-label="Tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress__bar" id="progress-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary cards -->
+    <section aria-label="Task summary">
+      <dl class="summary">
+        <div class="summary__card summary__card--total">
+          <dt>Total Tasks</dt>
+          <dd id="total-count">0</dd>
+        </div>
+        <div class="summary__card summary__card--completed">
+          <dt>Completed</dt>
+          <dd id="completed-count">0</dd>
+        </div>
+        <div class="summary__card summary__card--pending">
+          <dt>Pending</dt>
+          <dd id="pending-count">0</dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="workspace">
+      <!-- Add task -->
+      <section class="panel" aria-labelledby="add-title">
+        <h2 class="section-title" id="add-title">Add a task</h2>
+        <form class="form" id="add-form" novalidate>
+          <div class="field">
+            <label for="add-task-title">Task title</label>
+            <input type="text" id="add-task-title" name="title" maxlength="120" placeholder="What needs to be done?" autocomplete="off" required aria-describedby="add-title-error">
+            <p class="field__error" id="add-title-error" data-error-for="title" hidden></p>
+          </div>
+          <div class="field">
+            <label for="add-description">Description <span class="field__optional">(optional)</span></label>
+            <textarea id="add-description" name="description" rows="2" maxlength="500" placeholder="Notes or details"></textarea>
+          </div>
+          <div class="field">
+            <label for="add-due-date">Due date <span class="field__optional">(optional)</span></label>
+            <input type="date" id="add-due-date" name="dueDate" max="9999-12-31" aria-describedby="add-date-error">
+            <p class="field__error" id="add-date-error" data-error-for="dueDate" hidden></p>
+          </div>
+          <fieldset class="field">
+            <legend>Priority</legend>
+            <div class="segments">
+              <label class="segment"><input type="radio" name="priority" value="Low"><span class="priority priority--low">Low</span></label>
+              <label class="segment"><input type="radio" name="priority" value="Medium" checked><span class="priority priority--medium">Medium</span></label>
+              <label class="segment"><input type="radio" name="priority" value="High"><span class="priority priority--high">High</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="add-category">Category</label>
+            <select id="add-category" name="category">
+              <option>Personal</option>
+              <option>Work</option>
+              <option>Study</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button type="submit" class="button button--primary">Add Task</button>
+        </form>
+      </section>
+
+      <!-- Task list -->
+      <section class="tasks" aria-labelledby="list-title">
+        <div class="tasks__heading">
+          <h2 class="section-title" id="list-title" tabindex="-1">All Tasks</h2>
+          <p class="tasks__count" id="list-count" role="status"></p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" id="filters" role="group" aria-label="Filter tasks">
+            <button type="button" class="filter" data-filter="all" aria-pressed="true">All Tasks</button>
+            <button type="button" class="filter" data-filter="today" aria-pressed="false">Today</button>
+            <button type="button" class="filter" data-filter="upcoming" aria-pressed="false">Upcoming</button>
+            <button type="button" class="filter" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+          <div class="toolbar__row">
+            <input type="search" class="search" id="search" placeholder="Search tasks" aria-label="Search tasks by title or description" autocomplete="off">
+            <select id="priority-filter" aria-label="Filter by priority">
+              <option value="all">Any priority</option>
+              <option>High</option>
+              <option>Medium</option>
+              <option>Low</option>
+            </select>
+          </div>
+        </div>
+
+        <ul class="task-list" id="task-list"></ul>
+
+        <div class="empty" id="empty-state" hidden>
+          <svg class="empty__art" viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+            <rect x="22" y="8" width="76" height="24" rx="8" fill="#EEEAFE"/>
+            <rect x="12" y="40" width="96" height="30" rx="10" fill="#FFFFFF" stroke="#E8EAF1" stroke-width="2"/>
+            <circle cx="30" cy="55" r="7" fill="#E4F6EF"/>
+            <path d="m27 55 2.2 2.2 4-4.4" fill="none" stroke="#26A77A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M46 55h42" stroke="#E8EAF1" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+          <p class="empty__text" id="empty-text"></p>
+          <button type="button" class="button button--quiet" id="reset-filters" hidden>Clear search and filters</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- One task. script.js copies this for every task in the list. -->
+  <template id="task-template">
+    <li class="task">
+      <label class="task__check">
+        <input type="checkbox" data-action="toggle">
+      </label>
+      <div class="task__body">
+        <h3 class="task__title"></h3>
+        <p class="task__description"></p>
+        <div class="task__meta">
+          <span class="tag tag--due"></span>
+          <span class="tag priority"></span>
+          <span class="tag tag--category"></span>
+        </div>
+      </div>
+      <div class="task__actions">
+        <button type="button" class="icon-button" data-action="edit">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9a2.1 2.1 0 0 0-4-4L4 16zM13.5 6.5l4 4"/></svg>
+        </button>
+        <button type="button" class="icon-button icon-button--danger" data-action="delete">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+        </button>
+      </div>
+    </li>
+  </template>
+
+  <!-- Edit task -->
+  <dialog class="dialog" id="edit-dialog" aria-labelledby="edit-title">
+    <h2 class="section-title" id="edit-title">Edit task</h2>
+    <form class="form" id="edit-form" novalidate>
+      <div class="field">
+        <label for="edit-task-title">Task title</label>
+        <input type="text" id="edit-task-title" name="title" maxlength="120" autocomplete="off" required aria-describedby="edit-title-error">
+        <p class="field__error" id="edit-title-error" data-error-for="title" hidden></p>
+      </div>
+      <div class="field">
+        <label for="edit-description">Description <span class="field__optional">(optional)</span></label>
+        <textarea id="edit-description" name="description" rows="3" maxlength="500"></textarea>
+      </div>
+      <div class="field">
+        <label for="edit-due-date">Due date <span class="field__optional">(optional)</span></label>
+        <input type="date" id="edit-due-date" name="dueDate" max="9999-12-31" aria-describedby="edit-date-error">
+        <p class="field__error" id="edit-date-error" data-error-for="dueDate" hidden></p>
+      </div>
+      <fieldset class="field">
+        <legend>Priority</legend>
+        <div class="segments">
+          <label class="segment"><input type="radio" name="priority" value="Low"><span class="priority priority--low">Low</span></label>
+          <label class="segment"><input type="radio" name="priority" value="Medium"><span class="priority priority--medium">Medium</span></label>
+          <label class="segment"><input type="radio" name="priority" value="High"><span class="priority priority--high">High</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="edit-category">Category</label>
+        <select id="edit-category" name="category">
+          <option>Personal</option>
+          <option>Work</option>
+          <option>Study</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="dialog__actions">
+        <button type="button" class="button button--quiet" id="cancel-edit">Cancel</button>
+        <button type="submit" class="button button--primary">Save Changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Short messages, with Undo after a delete -->
+  <div class="toast" id="toast">
+    <p id="toast-message" role="status"></p>
+    <button type="button" class="toast__undo" id="undo-delete" hidden>Undo</button>
+  </div>
+</body>
+</html>
