@@ -96,7 +96,7 @@ Tasks are stored only in the browser they were created in. Clearing the browser'
 
 ## Author
 
-**[Your Name]**
+**Poorva Gurjar**
 Web Development & Designing Intern, Oasis Infobyte
 
 ## Acknowledgement
