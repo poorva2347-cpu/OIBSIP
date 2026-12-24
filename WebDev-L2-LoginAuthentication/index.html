@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AUTHLY is an educational login authentication demo built with HTML, CSS and vanilla JavaScript.">
+  <meta name="theme-color" content="#F7F8FC">
+  <title>AUTHLY</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <img src="assets/favicon.svg" alt="" width="36" height="36">
+    <span class="header__name">AUTHLY</span>
+    <span class="header__tag">Demo</span>
+  </header>
+
+  <main class="page">
+    <noscript><p class="message message--error">AUTHLY needs JavaScript. Please turn it on and reload the page.</p></noscript>
+
+    <!-- Signed-out views: login, registration and password recovery -->
+    <div class="auth" id="auth" hidden>
+      <div class="auth__forms">
+
+        <!-- Login -->
+        <section class="view" id="view-login" data-title="Log in" aria-labelledby="login-title" hidden>
+          <h1 class="view__title" id="login-title" tabindex="-1">Welcome back.</h1>
+          <p class="view__text">Sign in to continue.</p>
+          <p class="message" id="login-message" role="status" hidden></p>
+
+          <form class="form" id="login-form" novalidate>
+            <div class="field">
+              <label for="login-email">Email address</label>
+              <input type="email" id="login-email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="login-email-error">
+              <p class="field__error" id="login-email-error" hidden></p>
+            </div>
+            <div class="field">
+              <div class="field__row">
+                <label for="login-password">Password</label>
+                <a href="#forgot">Forgot password?</a>
+              </div>
+              <div class="password">
+                <input type="password" id="login-password" name="password" autocomplete="current-password" required aria-describedby="login-password-error">
+                <button type="button" class="password__toggle" aria-controls="login-password" aria-label="Show password">Show</button>
+              </div>
+              <p class="field__error" id="login-password-error" hidden></p>
+            </div>
+            <button type="submit" class="button" data-loading="Logging in…"><span>Log In</span></button>
+          </form>
+          <p class="view__switch">New to AUTHLY? <a href="#register">Create an account</a></p>
+        </section>
+
+        <!-- Registration -->
+        <section class="view" id="view-register" data-title="Create account" aria-labelledby="register-title" hidden>
+          <h1 class="view__title" id="register-title" tabindex="-1">Create your account.</h1>
+          <p class="view__text">Start your journey with AUTHLY.</p>
+          <p class="message" id="register-message" role="status" hidden></p>
+
+          <form class="form" id="register-form" novalidate>
+            <div class="field">
+              <label for="register-name">Full name</label>
+              <input type="text" id="register-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="register-name-error">
+              <p class="field__error" id="register-name-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="register-email">Email address</label>
+              <input type="email" id="register-email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="register-email-error">
+              <p class="field__error" id="register-email-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="register-password">Password</label>
+              <div class="password">
+                <input type="password" id="register-password" name="password" autocomplete="new-password" required aria-describedby="register-password-hint register-password-error">
+                <button type="button" class="password__toggle" aria-controls="register-password" aria-label="Show password">Show</button>
+              </div>
+              <p class="field__hint" id="register-password-hint">Use at least 8 characters.</p>
+              <p class="field__error" id="register-password-error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="register-confirm">Confirm password</label>
+              <div class="password">
+                <input type="password" id="register-confirm" name="confirm" autocomplete="new-password" required aria-describedby="register-confirm-error">
+                <button type="button" class="password__toggle" aria-controls="register-confirm" aria-label="Show confirm password">Show</button>
+              </div>
+              <p class="field__error" id="register-confirm-error" hidden></p>
+            </div>
+            <button type="submit" class="button" data-loading="Creating account…"><span>Create Account</span></button>
+          </form>
+          <p class="view__switch">Already have an account? <a href="#login">Log in</a></p>
+        </section>
+
+        <!-- Forgot password (demonstration) -->
+        <section class="view" id="view-forgot" data-title="Forgot password" aria-labelledby="forgot-title" hidden>
+          <h1 class="view__title" id="forgot-title" tabindex="-1">Forgot your password?</h1>
+          <p class="view__text">See how password recovery would begin. This is a frontend demonstration, so no email will be sent.</p>
+          <p class="message" id="forgot-message" role="status" hidden></p>
+
+          <form class="form" id="forgot-form" novalidate>
+            <div class="field">
+              <label for="forgot-email">Registered email address</label>
+              <input type="email" id="forgot-email" name="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="forgot-email-error">
+              <p class="field__error" id="forgot-email-error" hidden></p>
+            </div>
+            <button type="submit" class="button"><span>Try the Demo</span></button>
+          </form>
+          <p class="view__switch"><a href="#login">Back to login</a></p>
+        </section>
+
+        <p class="notice"><strong>For learning only.</strong> Accounts are saved in this browser and are not secure. Please use made-up details, never a real password.</p>
+      </div>
+
+      <!-- Explains the demo logic on larger screens -->
+      <aside class="explainer" aria-labelledby="explainer-title">
+        <h2 class="explainer__title" id="explainer-title">What this demo does with a password</h2>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__label">You type a password</span>
+            <span class="step__value" aria-hidden="true">••••••••••</span>
+          </li>
+          <li class="step">
+            <span class="step__label">A random salt is added</span>
+            <span class="step__value" aria-hidden="true">c4 1f 9a 07 e2 …</span>
+          </li>
+          <li class="step step--saved">
+            <span class="step__label">Only the salt and a derived verifier are saved</span>
+            <span class="step__value" aria-hidden="true">8b d0 36 f5 71 …</span>
+          </li>
+        </ol>
+        <p class="explainer__text">At login, the same steps run again and the two verifiers are compared. A real product does this on a server.</p>
+      </aside>
+    </div>
+
+    <!-- Dashboard: shown only with a valid demo session -->
+    <section class="view dashboard" id="view-dashboard" data-title="Dashboard" aria-labelledby="dashboard-title" hidden>
+      <div class="dashboard__top">
+        <span class="avatar" id="dashboard-initials" aria-hidden="true"></span>
+        <div class="dashboard__welcome">
+          <h1 class="view__title" id="dashboard-title" tabindex="-1">Welcome, <span id="dashboard-name"></span></h1>
+          <p class="dashboard__email" id="dashboard-email"></p>
+        </div>
+        <button type="button" class="button button--quiet" id="logout">Log Out</button>
+      </div>
+
+      <div class="dashboard__details">
+        <div class="details details--account">
+          <h2 class="details__title">Account information</h2>
+          <dl>
+            <div><dt>Full name</dt><dd id="account-name"></dd></div>
+            <div><dt>Registered email</dt><dd id="account-email"></dd></div>
+            <div><dt>Account created</dt><dd id="account-created"></dd></div>
+          </dl>
+        </div>
+        <div class="details details--session">
+          <h2 class="details__title">Current session</h2>
+          <dl>
+            <div><dt>Status</dt><dd class="status">Active</dd></div>
+            <div><dt>Logged in</dt><dd id="session-started"></dd></div>
+            <div><dt>Saved in</dt><dd>This browser only</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <p class="notice"><strong>For learning only.</strong> This session is a LocalStorage demonstration, not secure authentication.</p>
+    </section>
+  </main>
+</body>
+</html>
